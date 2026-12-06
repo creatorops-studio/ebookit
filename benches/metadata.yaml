@@ -1,0 +1,11 @@
+---
+title: "The Rust CLI Handbook"
+author: "CreatorOps Studio"
+lang: en
+description: "A sample book about building small, fast command-line tools in Rust. Built with ebookit from Markdown."
+identifier: "urn:uuid:00000000-0000-0000-0000-000000000000"
+date: "2026-12-06"
+toc: true
+toc-depth: 2
+epub-chapter-level: 1
+...
