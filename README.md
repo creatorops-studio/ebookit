@@ -66,18 +66,18 @@ Each chapter sets exactly one of `file` (Markdown, relative to the spec file), `
 
 ## Benchmarks
 
-Measured on this VM (1.5 shared CPUs, release binary `ebookit` 2,890,648 B, sha256 `3e7009d4de5260787ef08bf29a95dce64963cfa96f3c6af1eb7b9005b1ff6d27`), mean of 3 runs, sample book `examples/sample-book.json` (5 chapters, ~5.5 KB Markdown):
+Measured on this VM (1.5 shared CPUs, release binary `ebookit` 2,887,128 B, sha256 `c0218f136514b2471bdc0c9eb2f3f1f96c93d192936592b08d8341309a62c07b`), mean of 3 runs, sample book `examples/sample-book.json` (5 chapters, ~5.5 KB Markdown):
 
 | Metric | Value |
 |---|---|
-| Build (sample book) | 5.2–5.5 ms mean (runs 5.5 / 5.4 / 5.2) |
-| Cold start (`--version`) | 3.2–3.6 ms |
-| Peak RSS | 4,348–4,596 KiB (~4.3–4.5 MiB) |
-| Binary | 2,890,648 B |
+| Build (sample book) | 2.3–4.3 ms mean (runs 4.3 / 3.4 / 2.3) |
+| Cold start (`--version`) | 1.7–3.2 ms |
+| Peak RSS | 4,176–4,392 KiB (~4.1–4.3 MiB) |
+| Binary | 2,887,128 B |
 | Sample EPUB | ~6,720 B (6,719–6,721 B across runs) |
 | Token saving | **3.3x** (spec 132 tokens vs hand-written Pandoc workflow 433 tokens; tokens ≈ chars/4, see `benches/pandoc-workflow.sh` and `benches/metadata.yaml`) |
 
-The post-audit binary is a little slower than the pre-audit one (build 2.8 ms, cold start 2.1 ms, RSS 4,376 KiB) — the difference is the new HTML/CSS sanitizer, the bounded MCP line reader and the streamed zip entry caps. Reproduce it with `ebookit bench` (run from the repo root).
+The post-audit binary is a little slower than the pre-audit one (build 2.8 ms, cold start 2.1 ms, RSS 4,376 KiB) — the difference is the new HTML/CSS sanitizer, the bounded MCP line reader and the streamed zip entry caps. Re-measured 7/12/2026 after the serde_json 1.0.157 upgrade: build 2.3–4.3 ms, cold start 1.7–3.2 ms, RSS 4,176–4,392 KiB (numbers vary with VM load). Reproduce it with `ebookit bench` (run from the repo root).
 
 ## MCP server
 
