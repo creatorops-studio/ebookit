@@ -107,3 +107,7 @@ cargo build --release # the shipped binary
 ## License
 
 MIT. The free core is open source forever. Pro (coming later, $10–29/month) adds presets, brand kits and a Cloud API — it is a separate closed-source tier under a Commercial License (`docs/COMMERCIAL-LICENSE.md`, draft).
+
+## Product page
+
+https://creatorops-studio.com/products/ebookit
