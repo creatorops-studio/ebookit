@@ -23,7 +23,7 @@ cargo install --git https://github.com/creatorops-studio/ebookit
 
 Or download the `ebookit` binary from the [v0.1.0 release](https://github.com/creatorops-studio/ebookit/releases/tag/v0.1.0) (Linux x86_64). Single static binary, no runtime dependencies.
 
-## Quick start
+## Quickstart (1 minute)
 
 ```sh
 # 1. Write a sample book spec + chapters
